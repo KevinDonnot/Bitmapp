@@ -1,0 +1,116 @@
+@font-face {
+  font-family: "Favorit_regular";
+  src: url("../fonts/ABCFavorit-Regular.ttf") format("truetype");
+  font-style: normal;
+}
+
+.pl {
+  --pl-err: red;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  background-color: var(--dark_grey);
+  color: var(--light_grey);
+  transition: opacity 0.35s ease;
+  font-size:var(--small_text_size);
+  line-height:var(--small_text_lh);
+  font-family: Favorit_regular, Arial, sans-serif;
+}
+.pl-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pl-card {
+  width: min(560px, 100%);
+  padding: 20px;
+  background: var(--light_light_grey);
+  border-radius: 10px;
+}
+.pl-title {
+  margin: 0;
+  color: var(--dark_grey);
+}
+
+.pl-bar {
+  height: 6px;
+  background: var(--dark_grey);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 8px;
+  border: 1px solid var(--dark_grey);
+}
+.pl-bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--light_green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease-out;
+}
+.pl-bar-sm {
+  grid-column: 1 / -1;
+}
+
+.pl-steps {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.pl-step[hidden] {
+  display: none;
+}
+.pl-step {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 10px;
+  row-gap: 6px;
+  align-items: center;
+  color: var(--dark_grey);
+}
+.pl-step[data-state="active"],
+.pl-step[data-state="done"] {
+  color: var(--dark_grey);
+}
+.pl-stat {
+  color: var(--dark_grey);
+}
+.pl-step[data-state="pending"] .pl-bar-sm {
+  opacity: 0.5;
+}
+.pl-step[data-state="done"] .pl-bar i {
+  background: var(--light_green);
+}
+.pl-step[data-state="error"] .pl-bar i {
+  background: var(--pl-err);
+}
+
+.pl-error {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--dark_grey);
+}
+.pl-error-msg {
+  margin: 0 0 12px;
+  color: var(--pl-err);
+  word-break: break-word;
+}
+.pl-retry {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--dark_grey);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+}
+.pl-retry:focus-visible {
+  outline: 3px solid var(--dark_grey);
+  outline-offset: 2px;
+}

@@ -1,0 +1,9 @@
+/* Styles spécifiques à Tauri sur macOS */
+*,
+:root {
+	--menu_bar_height: 0px !important;
+}
+
+#export_panel > .modal_content > .file {
+	display: none !important;
+}
