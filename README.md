@@ -8,7 +8,7 @@
 **Bitmapp is a free/libre image-screening software for exploring and generating halftone images.** It brings together more than 30 screening algorithms, ranging from historical techniques and conventional methods to procedural and experimental approaches, in a GPU-accelerated environment. It has been thoroughly tested in professional workflows on industrial offset presses. Developed by graphic designers [E+K — Élise Gay & Kévin Donnot](https://e-k.fr) Bitmapp is part of a larger research project funded by the Agora research grant that notably includes *Dot by Dot*, a book published by [Éditions B42](https://editions-b42.com/en/) featuring an extensive specimen showcasing the possibilities of Bitmapp.
 
 - **Project Website:** [bitmapp.cc](https://bitmapp.cc)
-- **Standalone versions:**  macOS, Windows and Linux apps here:
+- **Standalone versions:**  [macOS, Windows and Linux apps](https://github.com/KevinDonnot/Bitmapp/releases)
 - **Web application:** [bitmapp.cc/tool](https://bitmapp.cc/tool)
 
 ## Features
