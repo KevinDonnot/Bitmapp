@@ -2,9 +2,7 @@
 # Bitmapp
 
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Web-green)
-
 ![License](https://img.shields.io/badge/license-AGPL--3.0-yellow) ![License](https://img.shields.io/badge/license-CC--BY--NC--SA%204.0-yellow)
-
 ![Support](https://img.shields.io/badge/Support%20us-Patreon-orange?logo=patreon)
 
 **Bitmapp is a free/libre image-screening software for exploring and generating halftone images.** It brings together more than 30 screening algorithms, ranging from historical techniques and conventional methods to procedural and experimental approaches, in a GPU-accelerated environment. It has been thoroughly tested in professional workflows on industrial offset presses. Developed by graphic designers [E+K — Élise Gay & Kévin Donnot](https://e-k.fr) Bitmapp is part of a larger research project funded by the Agora research grant that notably includes *Dot by Dot*, a book published by [Éditions B42](https://editions-b42.com/en/) featuring an extensive specimen showcasing the possibilities of Bitmapp.
@@ -28,7 +26,7 @@
 
 Bitmapp provides algorithms from various sources, from ordered dithering, error diffusion and historical screening techniques, to procedural noise, geometric constructions, cellular structures, wave-based patterns and experimental methods. 
 
-They are implemented as individual modules following a standardized specification to facilitate contributions. Bitmapp accommodates different computational pipelines, selected according to the mathematical structure and requirements of each algorithm. Most screening algorithms rely on a single fragment shader but some are implemented using JavaScript workers for non-parallelizable processes (Error diffusion), multi-stage pipelines or iterative methods (Voronoi, Turing). Algorithm-specific controls are automatically generated from the screen descriptor that follows specific conventions, see `SPECIFICATIONS.md`.
+They are implemented as individual modules following a standardized specification to facilitate contributions. Bitmapp accommodates different computational pipelines, selected according to the mathematical structure and requirements of each algorithm. Most screening algorithms rely on a single fragment shader but some are implemented using JavaScript workers for non-parallelizable processes (Error diffusion), multi-stage pipelines or iterative methods (Voronoi, Turing). Algorithm-specific controls are automatically generated from the screen descriptor that follows specific conventions, see [SPECIFICATIONS.md](screens/SPECIFICATIONS.md).
 
 ## Architecture and interface
 
