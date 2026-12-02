@@ -24,5 +24,4 @@ dist-ssr
 *.sw?
 
 _TO_PROCESS
-
 _STANDALONE_BUILD/src-tauri/target
