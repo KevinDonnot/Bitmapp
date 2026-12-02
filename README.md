@@ -1,2 +1,72 @@
+
 # Bitmapp
-A free/libre software designed to screen images using more than 30 algorithms drawn from historical models, industry standards or computer science research.
+
+![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Web-green)
+![License](https://img.shields.io/badge/license-AGPL--3.0-yellow) ![License](https://img.shields.io/badge/license-CC--BY--NC--SA%204.0-yellow)
+![Support](https://img.shields.io/badge/Support%20us-Patreon-orange?logo=patreon)
+
+**Bitmapp is a free/libre image-screening software for exploring and generating halftone images.** It brings together more than 30 screening algorithms, ranging from historical techniques and conventional methods to procedural and experimental approaches, in a GPU-accelerated environment. It has been thoroughly tested in professional workflows on industrial offset presses. Developed by graphic designers [E+K — Élise Gay & Kévin Donnot](https://e-k.fr) Bitmapp is part of a larger research project funded by the Agora research grant that notably includes *Dot by Dot*, a book published by [Éditions B42](https://editions-b42.com/en/) featuring an extensive specimen showcasing the possibilities of Bitmapp.
+
+- **Project Website:** [bitmapp.cc](https://bitmapp.cc)
+- **Standalone versions:**  macOS, Windows and Linux apps here:
+- **Web application:** [bitmapp.cc/tool](https://bitmapp.cc/tool)
+
+## Features
+
+-   **30+ screening algorithms** mixing historical, stochastic, procedural, geometric and computational approaches
+-   **Optimized GPU rendering** using WebGL
+-   **Live preview** with infinite zoom
+-   **Grayscale, RGB and CMYK**, including conversions using ICC profiles
+-   **Tonal controls** with histogram and adjustment of input, midtones and output levels
+-   **Standards-compliant output** in monochrome 1-bit TIFF and PDF formats
+-   **Dot gain compensation** for offset, silkscreen, Risograph and HP Indigo printing
+
+
+## Algorithms
+
+Bitmapp provides algorithms from various sources, from ordered dithering, error diffusion and historical screening techniques, to procedural noise, geometric constructions, cellular structures, wave-based patterns and experimental methods. 
+
+They are implemented as individual modules following a standardized specification to facilitate contributions. Bitmapp accommodates different computational pipelines, selected according to the mathematical structure and requirements of each algorithm. Most screening algorithms rely on a single fragment shader but some are implemented using JavaScript workers for non-parallelizable processes (Error diffusion), multi-stage pipelines or iterative methods (Voronoi, Turing). Algorithm-specific controls are automatically generated from the screen descriptor that follows specific conventions, see `SPECIFICATIONS.md`.
+
+## Architecture and interface
+
+The interface is built with Vue.js and uses a set of custom components including sliders, numeric fields, checkboxes, buttons, selectors, histogram displays and pattern utilities. Everything is kept in sync using Vue reactivity and global events.
+
+Bitmapp uses a GPU-based rendering pipeline. A separate engine (`engine.shared.js`) is instantiated for each color channel (one for grayscale, three for RGB, or four for CMYK) and the compositor (`engine.view.shared.js`) combines the channels data for display. During interactive preview, Bitmapp computes the screening pattern at 60 fps, but only for the region currently visible in the viewport. When the user pans or zooms, this region is updated and rendered again, much like in a video game, rather than scaling up a full-resolution image. This approach makes interactive rendering practical, even when working with images at the very high resolutions required for print production (typically 1,200 dpi or higher).
+
+Bitmapp supports multiple image formats through [magick-wasm](https://github.com/dlemstra/magick-wasm), a WebAssembly port of ImageMagick. Input and output levels, midtone settings allow the image's tonal mapping to be edited in live.
+
+## Export
+
+Exporting very large images is handled by a tile renderer using multiple GPU textures. Each tile is rendered and processed sequentially, then the binary output is encoded line by line using CCITT Group 3 compression. This approach helps prevent memory saturation while making high-resolution output possible for large-format images, including images exceeding 15,000 pixels per side per channel. The export resolution is independent of the preview and can be set up to 2,560 dpi.
+
+Bitmapp provides several export formats, including merged raster outputs for preview and outputs for print in 1-bit TIFF bitmap or PDF format. The monochrome 1-bit TIFF export pipeline, also known as bilevel, encodes binary raster data using lossless CCITT Group 3 compression. For CMYK output, the PDF workflow embeds 1-bit images in their respective color channels. The custom PDF export module is designed for PDF/X-4 workflows and supports process inks and named spot inks, DeviceN color spaces, image masks, overprint settings, ICC profiles and output-intent metadata.
+
+Dot gain compensation profiles adjust tonal mapping to account for the characteristics of a printing process and substrate (coated / uncoated). The appropriate compensation depends on actual production conditions and should be configured and verified accordingly.
+
+## Online and Desktop versions
+
+The web version ([https://bitmapp.cc/tool)](https://bitmapp.cc/tool) is designed to run without build step and only requires a basic HTTP server. It uses [vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader) to compile the Vue app and all its components directly in the browser. See here: [bitmapp.cc/tool](https://bitmapp.cc/tool)
+
+Bitmapp is also available as a standalone desktop application for **macOS**, **Windows** and **Linux**. Download here: XXXXXX. Desktop apps package the web version using [Tauri](https://tauri.app/), providing native application menus and OS integration, as well as native file dialogs and file access for importing and exporting files. The web and desktop platforms share the same rendering and processing code.
+
+### How to build a standalone version
+
+All the requiered elements to build the desktop apps are located in `_STANDALONE_BUILD`. To compile a standalone version, install [Rust](https://rust-lang.org), [Node.js](https://nodejs.org/) and the [prerequisites required by Tauri](https://v2.tauri.app/start/prerequisites/), then run the following commands from `_STANDALONE_BUILD` :
+
+```bash
+npm install
+npm run tauri -- build
+```
+
+Tauri app output is located in `src-tauri/target/release/bundle/`. Available bundle formats depend on the target operating system and may require notarization for macOS. See the [Tauri documentation](https://tauri.app/) for platform-specific prerequisites and further details.
+
+## Licenses
+
+This software is distributed under the  **GNU Affero General Public License v3.0 (AGPL-3.0)**. See the  [`LICENSE`](./LICENSE) file for the complete license text. The AGPL is a copyleft license: redistribution and modified versions are subject to its terms, including source-code obligations. Section 13 specifically addresses modified versions made available for remote network interaction. Consult the license text for the precise requirements.
+
+The  **design of the graphical user interface**  is distributed under a separate license:  [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may share and adapt the interface design, provided that you give appropriate credit, do not use it for commercial purposes, and distribute adaptations under the same license. This license applies to the interface design only; the software code remains under the AGPL-3.0 license stated above. See the Creative Commons license for the complete terms.
+
+## Support ❤️
+
+If Bitmapp is useful to your work or research, or if you simply like it, please support us on [Patreon] (https://www.patreon.com/c/kevindonnot).

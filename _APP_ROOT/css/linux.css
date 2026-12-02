@@ -1,4 +1,0 @@
-/* Styles spécifiques à Tauri sur Linux */
-#export_panel > .modal_content > .file {
-	display: none !important;
-}

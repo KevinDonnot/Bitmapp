@@ -1,0 +1,16 @@
+*,
+:root {
+	--menu_bar_height: 0px !important;
+}
+
+#export_panel > .modal_content > .file {
+	display: none !important;
+}
+
+#viewport {
+	top:0px !important;
+}
+
+.open_privacy {
+	display: none !important;
+}

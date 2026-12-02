@@ -1,4 +1,0 @@
-/* Styles spécifiques à Tauri sur Windows */
-#export_panel > .modal_content > .file {
-	display: none !important;
-}
