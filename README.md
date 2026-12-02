@@ -48,7 +48,7 @@ Dot gain compensation profiles adjust tonal mapping to account for the character
 
 The web version ([https://bitmapp.cc/tool)](https://bitmapp.cc/tool) is designed to run without build step and only requires a basic HTTP server. It uses [vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader) to compile the Vue app and all its components directly in the browser. See here: [bitmapp.cc/tool](https://bitmapp.cc/tool)
 
-Bitmapp is also available as a standalone desktop application for **macOS**, **Windows** and **Linux**. Downloads available in the [Release page](releases/).. Desktop apps package the web version using [Tauri](https://tauri.app/), providing native application menus and OS integration, as well as native file dialogs and file access for importing and exporting files. The web and desktop platforms share the same rendering and processing code.
+Bitmapp is also available as a standalone desktop application for **macOS**, **Windows** and **Linux**. Downloads available in the [Release page]([releases/](https://github.com/KevinDonnot/Bitmapp/releases)). Desktop apps package the web version using [Tauri](https://tauri.app/), providing native application menus and OS integration, as well as native file dialogs and file access for importing and exporting files. The web and desktop platforms share the same rendering and processing code.
 
 ### How to build a standalone version
 
