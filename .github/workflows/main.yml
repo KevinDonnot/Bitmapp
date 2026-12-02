@@ -23,7 +23,6 @@ jobs:
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v7
-        working-directory: ./_STANDALONE_BUILD
 
       - name: install dependencies (ubuntu only)
         if: matrix.platform == 'ubuntu-22.04'
@@ -34,24 +33,21 @@ jobs:
 
       - name: setup node
         uses: actions/setup-node@v6
-        working-directory: ./_STANDALONE_BUILD
         with:
           node-version: lts/*
           cache: 'npm' # Set this to npm, yarn or pnpm.
 
       - name: install Rust stable
         uses: dtolnay/rust-toolchain@stable
-        working-directory: ./_STANDALONE_BUILD
         with:
           # Those targets are only used on macos runners so it's in an `if` to slightly speed up windows and linux builds.
           targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - name: Rust cache
         uses: swatinem/rust-cache@v2
-        working-directory: ./_STANDALONE_BUILD
         with:
           # This matches tauri's default project layout. Change this if you have a different layout.
-          workspaces: './src-tauri -> target'
+          workspaces: './_STANDALONE_BUILD/src-tauri -> target'
 
       - name: install frontend dependencies
         working-directory: ./_STANDALONE_BUILD
@@ -59,7 +55,6 @@ jobs:
         run: npm install # change this to npm, yarn or pnpm depending on which one you use.
 
       - uses: tauri-apps/tauri-action@v1
-        working-directory: ./_STANDALONE_BUILD
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
