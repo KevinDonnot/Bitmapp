@@ -31,12 +31,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils
 
-      - name: setup node
-        uses: actions/setup-node@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: lts/*
-          cache: 'npm' # Set this to npm, yarn or pnpm.
-
+         # cache: 'npm' # Set this to npm, yarn or pnpm.
+      
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ./_STANDALONE_BUILD
+      
+      - name: Build
+        run: npm run build
+        working-directory: ./_STANDALONE_BUILD
+  
       - name: install Rust stable
         uses: dtolnay/rust-toolchain@stable
         with:
