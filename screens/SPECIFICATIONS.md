@@ -135,7 +135,7 @@ The array order is the display order **and** some accesses are made by index. Re
 
 ## Appendix — Summary per screen algorithm
 
-| Screen slug | Pipeline | Moiré  | `settings[0]` | Angles | Specific settings | Linearisation |
+| Screen slug | Pipeline | Moiré  | `settings[0]` | Angles | Specific settings | Linearization |
 |---|---|---|---|---|---|---|
 | `amplitude_circles` | standard | yes | ruling | 8 | – | yes |
 | `amplitude_martens` | standard | yes | ruling | 8 | randomness_position | yes |
