@@ -18,7 +18,8 @@
         "height": 800,
         "theme":"Dark",
         "titleBarStyle": "Transparent",
-        "backgroundColor": "#1c1c1c"
+        "backgroundColor": "#1c1c1c",
+        "resizable": true
       }
     ],
     "security": {
@@ -27,13 +28,27 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["app", "dmg", "appimage", "deb", "rpm", "nsis", "msi"],
+    "targets": ["dmg", "msi", "appimage"],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
-  }
+    ],
+  "category": "GraphicsAndDesign",
+  "copyright": "E+K — Élise Gay & Kevin Donnot",
+  "homepage": "https://bitmapp.cc",
+  "license": "./LICENSE",
+  "shortDescription": "A free software for image screening using more than 30 algorithms drawn from historical models, industry standards or computer science research",
+  "macOS": {
+      "signingIdentity": "Developer ID Application: Kevin Donnot (RWJCHWL6R9)",
+      "entitlements": "./Entitlements.plist",
+      "minimumSystemVersion": "11.0",
+      "dmg": {
+        "appPosition": { "x": 180, "y": 170 },
+        "applicationFolderPosition": { "x": 480, "y": 170 }
+      }
+    }
+  },
 }
