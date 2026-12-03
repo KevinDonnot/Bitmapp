@@ -98,8 +98,8 @@ jobs:
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
         with:
           tagName: v__VERSION__
-          releaseName: "YourApp v__VERSION__"
-          releaseBody: "See [CHANGELOG](https://github.com/YOUR_USERNAME/YOUR_REPO/blob/main/CHANGELOG.md) for details."
+          releaseName: "Bitmapp v__VERSION__"
+          releaseBody: "Installers for macOS, Windows and Linux available in the assets."
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
