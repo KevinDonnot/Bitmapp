@@ -1,11 +1,21 @@
+<h1 align="center" height="130">Bitmapp</h1>
 
-# Bitmapp
+<p align="center">
+   <img src="https://img.shields.io/badge/standalone-macOS%20%7C%20Windows%20%7C%20Linux-green" />
+   <img src="https://img.shields.io/badge/webapp-bitmapp%2Ecc%2Ftool-green" />
+<br>
+  <a href="https://www.gnu.org/licenses/why-affero-gpl.en.html" alt="AGPL 3.0">
+    <img src="https://img.shields.io/badge/license-AGPL--3.0-yellow" />
+  </a>
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0" alt="CC BY NC SA 4.0">
+    <img src="https://img.shields.io/badge/license-CC--BY--NC--SA%204.0-yellow" />
+  </a>
+<br>
+  <a href="https://www.patreon.com/c/kevindonnot" alt="Patron">
+    <img src="https://img.shields.io/badge/support%20us-Patreon-orange" />
+  </a>
+</p>
 
-![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Web-green)
-
-![License](https://img.shields.io/badge/license-AGPL--3.0-yellow) ![License](https://img.shields.io/badge/license-CC--BY--NC--SA%204.0-yellow)
-
-![Support](https://img.shields.io/badge/Support%20us-Patreon-orange?logo=patreon)
 
 **Bitmapp is a free/libre image-screening software for exploring and generating halftone images.** It brings together more than 30 screening algorithms, ranging from historical techniques and conventional methods to procedural and experimental approaches, in a GPU-accelerated environment. It has been thoroughly tested in professional workflows on industrial offset presses. Developed by graphic designers [E+K — Élise Gay & Kévin Donnot](https://e-k.fr) Bitmapp is part of a larger research project funded by the Agora research grant that notably includes *Dot by Dot*, a book published by [Éditions B42](https://editions-b42.com/en/) featuring an extensive specimen showcasing the possibilities of Bitmapp.
 
