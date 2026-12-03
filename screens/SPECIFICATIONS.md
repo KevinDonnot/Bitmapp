@@ -5,7 +5,7 @@ Reference for every Bitmapp screening algorithm ("screen"): what a `screens/<slu
 
 ## Principles
 
-- A screen is a **self-contained folder** `screens/<slug>/`. Only two files outside it mention the screen (§3).
+- A screen is a **self-contained folder** `screens/<slug>/`. Only two files outside it mention the screen.
 - The descriptor is mostly **data** (identity, flags, resources, settings) plus a few **hooks** (functions called by the engine). 
 - Screen **slugs**, setting **slugs** and **uniform names** are public identifiers: they appear in exported settings files, in the carrying over of values from one screen to another, and in shaders.
 
@@ -46,18 +46,18 @@ The **order below is the canonical order** of keys in the file. A "conditional" 
 | | **Flags** | | | |
 | 3 | `is_timebased` | boolean | required | `true` if the rendering evolves after the first computation (iterations, progressive worker). Informative. |
 | 4 | `possible_moire` | boolean | required | `true` → the export panel shows the moiré warning. |
-| | **Pipeline** (§6) | | | |
+| | **Pipeline** | | | |
 | 5 | `has_framebuffer` | boolean | required | Rendering into an intermediate framebuffer with its own size. |
 | 6 | `framebuffer_upscale` | `"nearest"` \| `"bicubic"` | required **if** `has_framebuffer` | Upscaling filter from the framebuffer to the screen. |
 | 7 | `has_custom_pipeline` | boolean | required | The engine delegates the sequencing of passes to `update`. |
-| | **Resources** (§7) | | | |
+| | **Resources** | | | |
 | 8 | `shader` | string \| `null` | required | Path of the main shader; `null` if the screen loads its shaders in `start` without a single main shader. |
 | 9 | `worker` | string | conditional | Path of the worker, if the screen uses one. |
 | 10 | `maps` | array | conditional | Textures to load. |
 | 11 | `linearisation` | array | recommended | Calibration curve of the screen. Absent = identity. |
-| | **Settings** (§8) | | | |
+| | **Settings** | | | |
 | 12 | `settings` | array | required | Settings exposed in the toolbar. |
-| | **Hooks** (§6) | | | |
+| | **Hooks** | | | |
 | 13 | `start(engine, callback)` | function | conditional | Custom shader loading / initialisation. |
 | 14 | `custom_fb_size(settings, slider_input)` | function | required **if** `has_framebuffer` | Framebuffer size. |
 | 15 | `update(…)` | function | required **if** `has_framebuffer` or `has_custom_pipeline` | Computes one image (signature depends on the pipeline). |
