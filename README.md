@@ -36,6 +36,7 @@
 -   **Standards-compliant output** in monochrome 1-bit TIFF and PDF formats
 -   **Dot gain compensation** for offset, silkscreen, Risograph and HP Indigo printing
 
+![Bitmapp screenshot](./images/screenshot_1.0.1.png)
 
 ## Algorithms
 
