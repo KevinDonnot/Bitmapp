@@ -40,9 +40,9 @@ launch_app = () => {
 		},
 	});
 
-	console.info("⚫⚪⚫⚪⚫ — Bitmapp beta 0.8 — ⚫⚪⚫⚪⚫");
+	console.info("⚫⚪⚫⚪⚫ — Bitmapp 1.0.1 — ⚫⚪⚫⚪⚫");
 	console.info(
-		"Design and development: E+K — Élise Gay & Kévin Donnot (https://e-k.fr)\r\n—\r\nPlease contribute or report bugs on Github!\r\nIf you like this project, consider supporting on Patreon: https://www.patreon.com/c/kevindonnot\r\nInstagram: https://www.instagram.com/bitmapp.cc/\r\nContact: contact@bitmapp.cc",
+		"Design and development: E+K — Élise Gay & Kévin Donnot (https://e-k.fr)\r\n—\r\nPlease contribute or report bugs on Github: https://github.com/KevinDonnot/Bitmapp\r\nIf you like this project, consider supporting on Patreon: https://www.patreon.com/c/kevindonnot\r\nInstagram: https://www.instagram.com/bitmapp.cc/\r\nContact: kevin@e-k.fr",
 	);
 
 	skeleton = Vue.ref(true);
