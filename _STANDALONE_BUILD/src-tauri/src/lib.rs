@@ -192,12 +192,23 @@ fn build_menu<R: Runtime, M: Manager<R>>(
         .enabled(!skeleton)
         .build(manager)?;
 
-    let file = SubmenuBuilder::new(manager, t("FILE"))
-        .item(&new_item)
-        .item(&open_item)
-        .separator()
-        .item(&save_item)
-        .build()?;
+    let file = if cfg!(target_os = "macos") {
+        SubmenuBuilder::new(manager, t("FILE"))
+            .item(&new_item)
+            .item(&open_item)
+            .separator()
+            .item(&save_item)
+            .build()?
+    } else {
+        SubmenuBuilder::new(manager, t("FILE"))
+            .item(&new_item)
+            .item(&open_item)
+            .separator()
+            .item(&save_item)
+            .separator()
+            .item(&quit_item)
+            .build()?
+    };
 
     let mut screens_builder = SubmenuBuilder::new(manager, t("SCREENS"));
     for screen in screens {
@@ -241,9 +252,18 @@ fn build_menu<R: Runtime, M: Manager<R>>(
         .item(&language_2)
         .build()?;
 
-    MenuBuilder::new(manager)
-        .items(&[&app_global, &file, &screens, &settings, &language])
-        .build()
+    if cfg!(target_os = "macos") {
+        MenuBuilder::new(manager)
+            .items(&[&app_global, &file, &screens, &settings, &language])
+            .build()
+    } else {
+        // NO APP SUBMENU ON LINUX/WINDOWS: QUIT LIVES AT THE END OF "FILE"
+        // AND ABOUT IS A TOP-LEVEL ITEM THAT FIRES ITS ACTION DIRECTLY.
+        MenuBuilder::new(manager)
+            .items(&[&file, &screens, &settings, &language])
+            .item(&about_item)
+            .build()
+    }
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
