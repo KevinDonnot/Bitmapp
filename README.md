@@ -1,20 +1,20 @@
 <h1 align="center" height="130">Bitmapp<br></h1>
 <p align="center">
-   <a href="https://github.com/KevinDonnot/Bitmapp/releases" alt="Standalone releases">
+   <a href="https://github.com/KevinDonnot/Bitmapp/releases" alt="Standalone releases" target="_blank">
       <img src="https://img.shields.io/badge/standalone-macOS%20%7C%20Windows%20%7C%20Linux-green" />
    </a>
-   <a href="https://bitmapp.cc/tool/" alt="Webapp">
+   <a href="https://bitmapp.cc/tool/" alt="Webapp" target="_blank">
       <img src="https://img.shields.io/badge/webapp-bitmapp%2Ecc%2Ftool-green" />
    </a>
 <br>
-  <a href="https://www.gnu.org/licenses/why-affero-gpl.en.html" alt="AGPL 3.0">
+  <a href="https://www.gnu.org/licenses/why-affero-gpl.en.html" alt="AGPL 3.0" target="_blank">
     <img src="https://img.shields.io/badge/license-AGPL--3.0-yellow" />
   </a>
-  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0" alt="CC BY NC SA 4.0">
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0" alt="CC BY NC SA 4.0" target="_blank">
     <img src="https://img.shields.io/badge/license-CC--BY--NC--SA%204.0-yellow" />
   </a>
 <br>
-  <a href="https://buymeacoffee.com/kevindonnot" alt="Buy me a coffee!">
+  <a href="https://buymeacoffee.com/kevindonnot" alt="Buy me a coffee!" target="_blank">
     <img src="https://img.shields.io/badge/donate%20-Buy%20me%20a%20coffee!-orange" />
   </a>
 </p>
