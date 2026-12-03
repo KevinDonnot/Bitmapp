@@ -393,6 +393,8 @@ export default {
 </script>
 
 <style scoped>
+
+
 .menu_bar {
 	position: relative;
 	top: 0;
@@ -443,7 +445,7 @@ export default {
 	display: inline-block;
 	height: 30px;
 	top: 0px;
-	margin-right: 20px;
+	margin-right: var(--menubar_elements_spacing);
 	cursor: default;
 }
 
@@ -500,7 +502,7 @@ export default {
 .language_switcher {
 	display: inline-block;
 	border-right: 1px solid var(--light_light_grey);
-	padding-right: 20px;
+	padding-right: var(--menubar_elements_spacing);
 }
 
 .language_switcher > span {
@@ -527,7 +529,7 @@ export default {
 	color: var(--light_light_grey);
 	display: inline-block;
 	text-decoration: none;
-	margin-left: 20px;
+	margin-left: var(--menubar_elements_spacing);
 }
 
 .external_links > a:hover,

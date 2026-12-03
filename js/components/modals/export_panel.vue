@@ -958,8 +958,8 @@ input#filename:hover {
 
 #custom_resolution {
 	position: absolute;
-	bottom:0.95rem;
-	right: 1.2rem;
+	bottom: 0.85rem;
+	right: 1.1rem;
 	padding-top:0.4rem;
 	text-align: right;
 	background-color: var(--light_light_grey);

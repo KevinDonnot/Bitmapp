@@ -171,7 +171,7 @@ export default {
 .unit {
 	position: absolute;
 	right: 0.75em;
-	top: 0.75em;
+	top: 0.69em;
 	color: var(--grey_selected);
 	font-size: var(--very_small_text_size);
 	line-height: var(--very_small_text_lh);

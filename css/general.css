@@ -3,8 +3,8 @@
 	/*TYPE SIZES*/
 	--very_small_text_size: 11px;
 	--very_small_text_lh: 11.5px;
-	--small_text_size: 14px;
-	--small_text_lh: 16px;
+	--small_text_size: 13px;
+	--small_text_lh: 15px;
 	--medium_text_size: 20px;
 	--medium_text_lh: 22px;
 	--large_text_size: 40px;
@@ -14,10 +14,10 @@
 	letter-spacing: 4%;
 
 	/*MARGINS*/
-	--small_padding: 0.38rem 0.7rem 0.4rem 0.5rem;
-	--menubar_padding: 0.70rem 0.7rem 0.4rem 0.7rem;
+	--small_padding: 0.39rem 0.7rem 0.3rem 0.5rem;
+	--menubar_padding: 0.70rem 0.7rem 0.3rem 0.7rem;
 	--title_padding: 0.5rem 0.9rem 0.5rem 0.9rem;
-	--block_padding:  0.5rem;
+	--block_padding:  0.45rem;
 	/*--modal_padding:  2rem;*/
 
 	/*COLORS*/
@@ -35,8 +35,8 @@
 	--gui_border: 1px solid var(--light_grey);
 
 	/*LAYOUT*/
-	--menu_bar_height: 36px;
-	--modal_bar_height: 36px;
+	--menu_bar_height: 35px;
+	--modal_bar_height: 35px;
 	--sidebar_left_width: 400px;
 	--sidebar_right_width: 400px;
 	--sidebar_collapsed_width: 50px;
@@ -44,11 +44,12 @@
 	--image_legend_width: 100px;
 
 	/*GUI ELEMENTS*/
-	--gui_base_height: 28px;
-	--text_button_padding: 0.35em 0.7rem 0.4rem 0.7rem;
+	--gui_base_height: 27px;
+	--text_button_padding: 0.38em 0.7rem 0.4rem 0.7rem;
 	--number_button_padding: 0.39em 0.7rem 0.2rem 0.7rem;
 	--gui_transition: background-color 0.2s,  color 0.2s, box-shadow 0.2s, border 0.2s, filter 0.2s;
 	--histogram_height: 100px;
+	--menubar_elements_spacing:18px;
 }
 
 :root {
@@ -316,6 +317,7 @@ input:focus {
 .sidebar_right {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
+  transition: none;
 }
 
 /* HIDE SCROLLBAR FOR CHROME, SAFARI AND OPERA */
@@ -360,8 +362,13 @@ input:focus {
 @media screen and (max-width: 1400px) {
 	*, :root {
 		--sidebar_left_width: 200px;
-		--sidebar_right_width: 311px;
-		--legend_width: 116px;
+	}
+}
+
+@media screen and (max-width: 1300px) {
+	*, :root {
+		--sidebar_right_width: 289px;
+		--legend_width: 108px;
 	}
 }
 

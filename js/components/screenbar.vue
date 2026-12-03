@@ -310,22 +310,22 @@ export default {
 	color: var(--light_light_grey);
 }
 
-
+/*
 @media screen and (max-width: 1800px) {
 	.screen_picker_title { 
 		font-size: 0.7777vw;
 		line-height: 114%;
 	}
 }
-
+*/
 @media screen and (max-width: 1400px) {
 	.screens {
 		grid-template-columns: 1fr;
 	}
-	.screen_picker_title { 
+	/*.screen_picker_title { 
 		font-size: var(--small_text_size);
 		line-height: var(--small_text_lh);
-	}
+	}*/
 }
 
 
