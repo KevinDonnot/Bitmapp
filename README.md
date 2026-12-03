@@ -14,8 +14,8 @@
     <img src="https://img.shields.io/badge/license-CC--BY--NC--SA%204.0-yellow" />
   </a>
 <br>
-  <a href="https://www.patreon.com/c/kevindonnot" alt="Patron">
-    <img src="https://img.shields.io/badge/support%20us-Patreon-orange" />
+  <a href="https://buymeacoffee.com/kevindonnot" alt="Buy me a coffee!">
+    <img src="https://img.shields.io/badge/donate%20-Buy%20me%20a%20coffee!-orange" />
   </a>
 </p>
 <br>
@@ -84,4 +84,4 @@ The  **design of the graphical user interface**  is distributed under a separate
 
 ## Support ❤️
 
-If Bitmapp is useful to your work or research, or if you simply like it, please support us on [Patreon](https://www.patreon.com/c/kevindonnot).
+If Bitmapp is useful to your work or research, or if you simply like it, [buy me a coffee](https://buymeacoffee.com/kevindonnot)!
