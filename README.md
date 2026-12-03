@@ -1,5 +1,4 @@
 <h1 align="center" height="130">Bitmapp<br></h1>
-<br>
 <p align="center">
    <a href="https://github.com/KevinDonnot/Bitmapp/releases" alt="Standalone releases">
       <img src="https://img.shields.io/badge/standalone-macOS%20%7C%20Windows%20%7C%20Linux-green" />
