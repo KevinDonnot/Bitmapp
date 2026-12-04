@@ -44,6 +44,41 @@ Bitmapp provides algorithms from various sources, from ordered dithering, error 
 
 They are implemented as individual modules following a standardized specification to facilitate contributions. Bitmapp accommodates different computational pipelines, selected according to the mathematical structure and requirements of each algorithm. Most screening algorithms rely on a single fragment shader but some are implemented using JavaScript workers for non-parallelizable processes (Error diffusion), multi-stage pipelines or iterative methods (Voronoi, Turing). Algorithm-specific controls are automatically generated from the screen descriptor that follows specific conventions, see [SPECIFICATIONS.md](screens/SPECIFICATIONS.md).
 
+| Screen | Description  |
+|---|---|
+| **Delaunay** | Geometric shapes derived from Voronoi cells and Delaunay triangles on a random point distribution |
+| **Worley** | Worley cellular noise with values decreasing as distance to the nearest point increases |
+| **Euclid (round)** | Conventional halftone screening, known as Euclidean, echoing the behavior of photomechanical contact screens |
+| **Hybrid** | Hybrid method combining a Euclidean pattern in midtones with variable-size, variable-position dots in highlights and shadows |
+| **Voronoi** | Iterative computation of optimal circular dot positioning using a Voronoi graph weighted by source image grayscale values |
+| **Turing** | Iterative algorithm inspired by Alan Turing's work on morphogenesis |
+| **Worms** | Stochastic pattern of worm-shaped clusters |
+| **Turbot** | Stochastic pattern using circular dots distributed according to blue noise |
+| **Perlin** | Perlin noise with a random, uniform and continuous aspect |
+| **Simplex** | Simplex noise with a random, uniform and continuous aspect |
+| **Cells Perlin** | Modulation of the equipotential lines of Perlin noise |
+| **Cells Simplex** | Modulation of the equipotential lines of Simplex noise |
+| **Steinrucken** | Wavelet noise derived from Simplex noise |
+| **Gabor** | Gabor noise modulating random sinusoidal waves |
+| **Phasor** | Phase modulation of random waves, inspired by the work of the MFX team (Inria) |
+| **Jacquard** | Pattern permutation inspired by Jacquard weaving |
+| **Blue noise** | Digital noise with an irregular yet uniform distribution, without global density variation |
+| **White noise** | Digital noise with a strictly stochastic distribution, without spatial homogenization |
+| **Error Diffusion** | Error diffusion algorithms featuring 12 historical diffusion models |
+| **Error Diffusion (blocks)** | Block-based error diffusion algorithm inspired by Samuel Hocevar's work |
+| **Bayer** | Ordered pattern derived from a configurable Bayer matrix |
+| **MacPaint** | Automatic implantation of the 36 original MacPaint patterns designed by Susan Kare |
+| **Hatching** | Hatching network inspired by intaglio engraving, mixing dotted, solid and crosshatched lines |
+| **Amplitude (squares)** | Variable-size squares arranged on a grid or randomly |
+| **Ben Day** | Circular dots in a hexagonal implantation, inspired by comics |
+| **Amplitude (circles)** | Variable-size circular dots arranged on a grid or randomly |
+| **Amplitude (wavelets)** | Semicircular dots arranged on a staggered grid |
+| **Truchet** | Combinatorial pattern inspired by Sébastien Truchet's A Study on Combinations (1704) |
+| **Euclid (elliptic)** | Euclidean screening with configurable elliptical dots |
+| **Euclid (line)** | Parallel lines of variable width |
+| **Amplitude (Martens)** | Amplitude modulation of rectangles in echo to designer Karel Martens |
+| **Permutation** | Tiling with a custom set of patterns (2 to 100 images) indexed by source image grayscales |
+
 ## Architecture and interface
 
 The interface is built with Vue.js and uses a set of custom components including sliders, numeric fields, checkboxes, buttons, selectors, histogram displays and pattern utilities. Everything is kept in sync using Vue reactivity and global events.
