@@ -118,6 +118,6 @@ This software is distributed under the  **GNU Affero General Public License v3.0
 
 The  **design of the graphical user interface**  is distributed under a separate license:  [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may share and adapt the interface design, provided that you give appropriate credit, do not use it for commercial purposes, and distribute adaptations under the same license. This license applies to the interface design only; the software code remains under the AGPL-3.0 license stated above. See the Creative Commons license for the complete terms.
 
-## Support 🧋
+## Support ❤️
 
 If Bitmapp is useful to your work or research, or if you simply like it, [buy me a coffee](https://buymeacoffee.com/kevindonnot)!
