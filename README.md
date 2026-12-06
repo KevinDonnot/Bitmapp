@@ -93,7 +93,7 @@ Exporting very large images is handled by a tile renderer using multiple GPU tex
 
 Bitmapp provides several export formats, including merged raster outputs for preview and outputs for print in 1-bit TIFF bitmap or PDF format. The monochrome 1-bit TIFF export pipeline, also known as bilevel, encodes binary raster data using lossless CCITT Group 3 compression. For CMYK output, the PDF workflow embeds 1-bit images in their respective color channels. The custom PDF export module is designed for PDF/X-4 workflows and supports process inks and named spot inks, DeviceN color spaces, image masks, overprint settings, ICC profiles and output-intent metadata.
 
-Dot gain compensation profiles adjust tonal mapping to account for the characteristics of a printing process and substrate (coated / uncoated). The appropriate compensation depends on actual production conditions and should be configured and verified accordingly.
+Dot gain compensation profiles adjust tonal response to balance the press/paper/ink behavior and ensure a better linearity. The profiles used in Bitmapp are typical compensation values used in the featured printing techniques (offset, silkscreen, etc.)
 
 ## Online and Desktop versions
 
