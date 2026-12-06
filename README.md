@@ -112,6 +112,12 @@ npm run tauri -- build
 
 Tauri app output is located in `src-tauri/target/release/bundle/`. Available bundle formats depend on the target operating system and may require notarization for macOS. See the [Tauri documentation](https://tauri.app/) for platform-specific prerequisites and further details.
 
+## Roadmap
+
+- Batch image processing (using the same parameters)
+- Ability to process TIFF images using an arbitrary number of colors (duotone, spot colors, etc). For the moment, only grayscale, RGB and CMYK are supported
+- Read complex PDF, process all the embedded images using their physical size, and update the PDF without breaking anything
+
 ## Licenses
 
 This software is distributed under the  **GNU Affero General Public License v3.0 (AGPL-3.0)**. See the  [`LICENSE`](./LICENSE) file for the complete license text. The AGPL is a copyleft license: redistribution and modified versions are subject to its terms, including source-code obligations. Section 13 specifically addresses modified versions made available for remote network interaction. Consult the license text for the precise requirements.
