@@ -115,14 +115,14 @@ Tauri app output is located in `src-tauri/target/release/bundle/`. Available bun
 ## Roadmap
 
 - Batch image processing (using the same parameters)
-- Ability to process TIFF images using an arbitrary number of colors (duotone, spot colors, etc). For the moment, only grayscale, RGB and CMYK are supported
+- Ability to process TIFF images using an arbitrary number of channels/inks (duotone, spot colors, etc). For the moment, only grayscale, RGB and CMYK modes are supported
 - Read complex PDF, process all the embedded images using their physical size, and update the PDF without breaking anything
 
 ## Licenses
 
-This software is distributed under the  **GNU Affero General Public License v3.0 (AGPL-3.0)**. See the  [`LICENSE`](./LICENSE) file for the complete license text. The AGPL is a copyleft license: redistribution and modified versions are subject to its terms, including source-code obligations. Section 13 specifically addresses modified versions made available for remote network interaction. Consult the license text for the precise requirements.
+The source code of Bitmapp is distributed under the  **GNU Affero General Public License v3.0 (AGPL-3.0)**. The AGPL is a strong copyleft license that takes into account the fact of running the application over a network. See the [`LICENSE`](./LICENSE) file for the complete terms.
 
-The  **design of the graphical user interface**  is distributed under a separate license:  [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may share and adapt the interface design, provided that you give appropriate credit, do not use it for commercial purposes, and distribute adaptations under the same license. This license applies to the interface design only; the software code remains under the AGPL-3.0 license stated above. See the Creative Commons license for the complete terms.
+The  **design of the graphical user interface**  is distributed under a dedicated license:  [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/). This license specifies that you can share and adapt the design but you must give appropriate credit, only for non-commercial projects and redistribute adaptations with the same license. See the Creative Commons license for the complete terms.
 
 ## Support ❤️
 
