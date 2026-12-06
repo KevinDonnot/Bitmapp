@@ -110,7 +110,7 @@ npm install
 npm run tauri -- build
 ```
 
-Tauri app output is located in `src-tauri/target/release/bundle/`. Available bundle formats depend on the target operating system and may require notarization for macOS. See the [Tauri documentation](https://tauri.app/) for platform-specific prerequisites and further details.
+Tauri app output is located in `src-tauri/target/release/bundle/`. See the [Tauri documentation](https://tauri.app/) for further details.
 
 ## Roadmap
 
