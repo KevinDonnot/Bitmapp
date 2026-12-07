@@ -167,6 +167,9 @@ export default {
 			imagick.ImageMagick.read(byte_array, async (image) => {
 
 				let resolution = image.density.x;
+				if (image.density.units === imagick.DensityUnit.PixelsPerCentimeter) {
+					resolution *= 2.54;
+				}
 				let color_mode = imagick.ColorSpace[image.colorSpace];
 				if (color_mode == undefined) {
 					color_mode = Object.keys(imagick.ColorSpace).find((key) => imagick.ColorSpace[key] === image.colorSpace);

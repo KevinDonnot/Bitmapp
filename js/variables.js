@@ -66,6 +66,8 @@ let default_settings = {
 		"euclid_line",
 		"amplitude_martens",
 		"permutation",
+		//"dbs",
+
 		
 	],
 
