@@ -67,6 +67,7 @@ let default_settings = {
 		"amplitude_martens",
 		"permutation",
 		//"dbs",
+		//"structure_aware",
 
 		
 	],
