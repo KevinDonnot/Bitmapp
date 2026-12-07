@@ -29,7 +29,7 @@
 ## Features
 
 -   **30+ screening algorithms** mixing historical, stochastic, procedural, geometric and computational approaches
--   **Optimized GPU rendering** using WebGL
+-   **Optimized GPU processing and rendering** using WebGL
 -   **Live preview** with infinite zoom
 -   **Grayscale, RGB and CMYK**, including conversions using ICC profiles
 -   **Tonal controls** with histogram and adjustment of input, midtones and output levels
