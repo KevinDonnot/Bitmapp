@@ -114,9 +114,15 @@ Tauri app output is located in `src-tauri/target/release/bundle/`. See the [Taur
 
 ## Roadmap
 
-- Batch image processing (using the same parameters)
+- Batch image processing using the same parameters
 - Ability to process TIFF images using an arbitrary number of channels/inks (duotone, spot colors, etc). For the moment, only grayscale, RGB and CMYK modes are supported
-- Read complex PDF, process all the embedded images using their physical size, and update the PDF without breaking anything
+- Ultimate batch: Read complex PDF, process all the embedded images using their physical size, and update the PDF without breaking anything
+- Algorithm idea: Poisson-disk sampling with a very large number of fixed-size dot randomly placed
+- Algorithm idea: Direct binary search with an iterative pixel-based approach inspired by libcaca (HVS) or libdither
+- Algorithm idea: Structure-aware error diffusion inspired by Ostromoukhov (2001)
+- Algorithm idea: ASCII art with custom font upload
+- Algorithm idea: Banknote printing inspired generative guilloche curves with parametric functions
+- Voronoi algorithm: improve speed with GPU-only computation (using Web Worker + OffscreenCanvas at the moment)
 
 ## Licenses
 
