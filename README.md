@@ -122,7 +122,16 @@ Tauri app output is located in `src-tauri/target/release/bundle/`. See the [Taur
 - Algorithm idea: Structure-aware error diffusion inspired by Ostromoukhov (2001)
 - Algorithm idea: ASCII art with custom font upload
 - Algorithm idea: Banknote printing inspired generative guilloche curves with parametric functions
-- Voronoi algorithm: improve speed with GPU-only computation (using Web Worker + OffscreenCanvas at the moment)
+
+  
+## Acknowledgments
+
+We would like to thank:
+- Léon Denise for helping us lay the technical foundations of Bitmapp
+- Victor Ostromoukhov, Fabrice Neyret and Samuel Hocevar for their inspiring research
+- The Shadertoy community and particularly BigWIngs, demofox, JulesFouchy, MartyMcFly, mrharicot, nojima, Peace, polyrhythm, xavierchermain...
+- All the maintainers and contributors to the wonderful open source libraries used in the software: TWGL, Vue, vue3-sfc-loader, Mitt, Panzoom, jsColorEngineWeb and... jQuery (yes, we love you too 🫰)
+
 
 ## Licenses
 
