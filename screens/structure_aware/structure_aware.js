@@ -238,7 +238,7 @@
 				tone_array[i] = tone_rgba[i * 4];
 			}
 
-			engine.worker = new Worker(engine.screen.worker, { type: "module" });
+			engine.worker = new Worker(asset_url(engine.screen.worker), { type: "module" });
 			engine.worker.postMessage({
 				tone: tone_array,
 				params: params_array,

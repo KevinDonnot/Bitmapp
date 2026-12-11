@@ -18,7 +18,7 @@ launch_app = () => {
 						vue: Vue,
 					},
 					getFile(url) {
-						return fetch(url).then((response) =>
+						return fetch(asset_url(url)).then((response) =>
 							response.ok
 								? response.text()
 								: Promise.reject(response),
@@ -40,7 +40,9 @@ launch_app = () => {
 		},
 	});
 
-	console.info("⚫⚪⚫⚪⚫ — Bitmapp 1.0.1 — ⚫⚪⚫⚪⚫");
+	app.config.globalProperties.asset_url = asset_url;
+
+	console.info(`⚫⚪⚫⚪⚫ — Bitmapp ${APP_VERSION} — ⚫⚪⚫⚪⚫`);
 	console.info(
 		"Design and development: E+K — Élise Gay & Kévin Donnot (https://e-k.fr)\r\n—\r\nPlease contribute or report bugs on Github: https://github.com/KevinDonnot/Bitmapp\r\nIf you like this project, consider supporting on Patreon: https://www.patreon.com/c/kevindonnot\r\nInstagram: https://www.instagram.com/bitmapp.cc/\r\nContact: kevin@e-k.fr",
 	);

@@ -14,9 +14,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
     
-    <link rel="stylesheet" href="css/typefaces.css" />
-    <link rel="stylesheet" href="css/general.css" />
-    <link rel="stylesheet" href="css/preloader.css" />
+    <link rel="stylesheet" href="css/typefaces.css?v=1.0.2" />
+    <link rel="stylesheet" href="css/general.css?v=1.0.2" />
+    <link rel="stylesheet" href="css/preloader.css?v=1.0.2" />
     <script>
       const is_tauri = typeof window !== "undefined" && (window.__TAURI__ || "__TAURI_INTERNALS__" in window);
       // LOAD THE OS-SPECIFIC STYLESHEET ONLY IN TAURI
@@ -34,8 +34,20 @@
         }
       }
     </script>
-    <script src="js/translations.js"></script>
-    <script src="js/preloader.js"></script>
+    <script>
+      // GLOBAL APP VERSION: BUMP ON EACH SERVER UPDATE TO INVALIDATE CACHED RESOURCES
+      const APP_VERSION = "1.0.2";
+      function asset_url(path) {
+        if (typeof path !== "string" || !path) return path;
+        let url;
+        try { url = new URL(path, document.baseURI); } catch (e) { return path; }
+        if ((url.protocol !== "http:" && url.protocol !== "https:") || url.origin !== location.origin) return path;
+        if (!url.searchParams.has("v")) url.searchParams.set("v", APP_VERSION);
+        return url.href;
+      }
+    </script>
+    <script src="js/translations.js?v=1.0.2"></script>
+    <script src="js/preloader.js?v=1.0.2"></script>
   </head>
 
   <body>

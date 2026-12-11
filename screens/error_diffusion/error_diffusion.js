@@ -182,7 +182,7 @@
 			if (engine.worker != undefined) {
 				engine.worker.terminate();
 			}
-			engine.worker = new Worker(engine.screen.worker);
+			engine.worker = new Worker(asset_url(engine.screen.worker));
 			
 			// IMAGE DATA PREPARATION
 			const array = new Uint8Array(width*height);

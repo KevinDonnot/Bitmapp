@@ -14,7 +14,7 @@
 				<div class="pattern_filename">
 					<span>{{ pattern.filename }}</span>
 				</div>
-				<img class="trash" src="images/trash.svg" />
+				<img class="trash" :src="asset_url('images/trash.svg')" />
 				<div class="pattern_gray" v-html="calculate_pattern_range(pattern_index)"></div>
 			</div>
 			<input

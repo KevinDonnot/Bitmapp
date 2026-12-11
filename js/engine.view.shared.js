@@ -160,7 +160,7 @@ export default class EngineView {
         let helper_functions = "";
 
         // LOAD HELPER FUNCTION
-        await fetch("shaders/_common_helpers.frag")
+        await fetch(asset_url("shaders/_common_helpers.frag"))
             .then(x => x.text())
             .then(x => helper_functions = x);
 
@@ -175,7 +175,7 @@ export default class EngineView {
             for (let i = 0; i < item.length; ++i) {
                 const path = item[i];
                 if (loaded[path] == undefined) {
-                    await fetch(path)
+                    await fetch(asset_url(path))
                         .then(x => x.text())
                         .then(x => loaded[path] = x);
                 }

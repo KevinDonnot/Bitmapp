@@ -172,7 +172,7 @@
       fraction: 0,
       items: (d.files || d.items || []).map((it) => {
         const o = typeof it === 'string' ? { src: it } : it;
-        return { ...o, inline: o.inline ?? d.inline ?? false, loaded: 0, total: 0, done: false, executed: false };
+        return { ...o, src: asset_url(o.src), inline: o.inline ?? d.inline ?? false, loaded: 0, total: 0, done: false, executed: false };
       }),
     }));
 

@@ -18,7 +18,7 @@
 						@mouseleave="hide_tooltip"
 					>
 						<div class="screen_picker_title">{{ screen.name[language] }}</div>
-						<img class="screen_picker_image" :src="'./screens/' + screen.slug + '/images/' + thumbnail_ball_source">
+						<img class="screen_picker_image" :src="asset_url('./screens/' + screen.slug + '/images/' + thumbnail_ball_source)">
 						<!-- <a class="screen_picker_info" :href="screen.url_info" target="_blank">?</a> -->
 					</div>
 				</template>

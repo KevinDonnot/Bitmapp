@@ -327,7 +327,7 @@ export default class Engine {
 		let helper_functions = "";
 
 		// LOAD HELPER FUNCTION
-		await fetch("shaders/_common_helpers.frag")
+		await fetch(asset_url("shaders/_common_helpers.frag"))
 			.then((x) => x.text())
 			.then((x) => (helper_functions = x));
 
@@ -340,7 +340,7 @@ export default class Engine {
 				const path = item[i];
 				if (loaded[path] == undefined) {
 					//console.log("loading", path)
-					await fetch(path)
+					await fetch(asset_url(path))
 						//.then((path) => console.log("loaded", path))
 						.then((x) => x.text())
 						.then((x) => (loaded[path] = x));
@@ -667,7 +667,7 @@ export default class Engine {
 		if (screen.maps != undefined) {
 			const map = {};
 			for (const [key, item] of Object.entries(screen.maps)) {
-				map[item.name] = [item.path, item.minMag];
+				map[item.name] = [asset_url(item.path), item.minMag];
 			}
 			//console.log(map);
 			this.load_images(map, () => {

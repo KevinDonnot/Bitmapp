@@ -623,9 +623,9 @@ export default {
 			    const initial_color_mode = settings.image.initial_mode;
 
 			    const cmyk = new Profile();
-			    await cmyk.loadPromise('./profiles/CoatedFOGRA39.icc');
+			    await cmyk.loadPromise(asset_url('./profiles/CoatedFOGRA39.icc'));
 			    const gray = new Profile();
-			    await gray.loadPromise('./profiles/Generic_Gray_Profile.icc');
+			    await gray.loadPromise(asset_url('./profiles/Generic_Gray_Profile.icc'));
 
 			    ///////////////////////////////
 

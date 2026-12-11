@@ -34,7 +34,7 @@
 
 					<!-- IMAGE PRESETS -->
 					<div class="image_presets">
-						<img class="image_preset" v-for="(image_preset, index) in image_presets" @click="file_input($event, image_preset[0], image_preset[1])" :key="index" :src="'./images/presets/'+image_preset[0]" />
+						<img class="image_preset" v-for="(image_preset, index) in image_presets" @click="file_input($event, image_preset[0], image_preset[1])" :key="index" :src="asset_url('./images/presets/'+image_preset[0])" />
 					</div>
 				</div>
 
@@ -89,7 +89,7 @@ export default {
 				const url_preview = new URL("images/presets/" + preset_preview, document.baseURI).href;
 				urlToUint8Array(url_file).then((array) => {
 					let filename = this.translations.TEST_FILE[this.language];
-					this.process_file(array, filename, url_preview);
+					this.process_file(array, filename, asset_url(url_preview));
 				})
 			}
 

@@ -11,7 +11,7 @@
 			<div v-for="(pattern_value, key, index) in value"
 				:key="index"
 				:class="['pattern', pattern_value ? 'active' : '']"
-				:style="'background-image:url(./screens/macpaint/images/pattern_icons/'+key+'.png);'"
+				:style="'background-image:url(' + asset_url('./screens/macpaint/images/pattern_icons/'+key+'.png') + ');'"
 				@click="trigger_event(key)">
 			</div>
 		</div>

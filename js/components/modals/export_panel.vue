@@ -4,7 +4,7 @@
 		<div id="export_panel" :class="['modal', 'shadow', wait_cursor ? 'processing' : '']" >
 			 <!-- this.$els.myBtn -->
 			<div class="modal_title">{{ translations.EXPORT[language] }}</div>
-			<img class="modal_close" src="images/cross_30_light_grey.png" @click.self="$emit('hide_modal')" />
+			<img class="modal_close" :src="asset_url('images/cross_30_light_grey.png')" @click.self="$emit('hide_modal')" />
 
 			<div class="modal_content">
 				
@@ -582,7 +582,7 @@ export default {
 		merge_tiles: function (width, height, tiles, max_tex_size, callback) {
 
 			// TRIGGER MERGER + CCITT WORKER
-			let merger_worker = new Worker("js/libraries/tiles_merger_encoder.js");
+			let merger_worker = new Worker(asset_url("js/libraries/tiles_merger_encoder.js"));
 			merger_worker.postMessage({ width, height, tiles, max_tex_size });
 			merger_worker.onmessage = (event) => {
 				merger_worker.terminate();
@@ -609,7 +609,7 @@ export default {
 
 			for (let i=0; i < ccitt_channels.length; i++) {
 				let ccitt_data = ccitt_channels[i];
-				let tiff_worker = new Worker("js/libraries/tiff_ccitt_worker.js");
+				let tiff_worker = new Worker(asset_url("js/libraries/tiff_ccitt_worker.js"));
 				tiff_worker.postMessage({ width, height, ccitt_data, options: {xResolution: output_resolution, yResolution: output_resolution} });
 				tiff_worker.onmessage = (event) => {
 					tiff_worker.terminate();
@@ -622,10 +622,10 @@ export default {
 
 		create_1bit_pdf (format_x, format_y, width, height, ccitt_channels) {
 
-			let pdf_worker = new Worker("js/libraries/pdfx4-devicen-ccitt_worker.js");
+			let pdf_worker = new Worker(asset_url("js/libraries/pdfx4-devicen-ccitt_worker.js"));
 
 			(async() => {
-				const response = await fetch("profiles/PSOcoated_v3.icc")
+				const response = await fetch(asset_url("profiles/PSOcoated_v3.icc"))
 				const icc_blob = await response.blob()
 
 				let pdf_data =  {

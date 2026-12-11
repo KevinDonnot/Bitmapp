@@ -19,7 +19,7 @@
 				/>
 				<img
 					class="channel_icon"
-					:src="channel.visible ? 'images/channel_on_icon.svg' : 'images/channel_off_icon.svg'"
+					:src="asset_url(channel.visible ? 'images/channel_on_icon.svg' : 'images/channel_off_icon.svg')"
 					alt=""
 				/>
 			</label>

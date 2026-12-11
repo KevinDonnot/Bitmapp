@@ -147,7 +147,7 @@ function reset_visible_channels() {
 
 
 async function urlToUint8Array(url) {
-	const response = await fetch(url);
+	const response = await fetch(asset_url(url));
 	if (!response.ok) throw new Error('failed to fetch')
 	const arrayBuffer = await response.arrayBuffer();
 	return new Uint8Array(arrayBuffer);
@@ -157,7 +157,7 @@ async function urlToUint8Array(url) {
 // HELPER FUNCTION TO GET MULTIPLE SCRIPTS AND CALLBACK WHEN ALL LOADED
 $.getMultiScripts = function(arr, path) {
 	var _arr = $.map(arr, function(scr) {
-		return $.getScript((path || "") + scr);
+		return $.getScript(asset_url((path || "") + scr));
 	});
 
 	_arr.push($.Deferred(function(deferred) {
