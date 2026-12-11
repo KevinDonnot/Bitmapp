@@ -5,6 +5,10 @@
 			"EN": "Blue noise",
 			"FR": "Bruit bleu"
 		},
+		description: {
+			"EN": "Digital noise with an irregular yet uniform distribution, without global density variation",
+			"FR": "Bruit numérique à la répartition irrégulière mais homogène, sans variation de densité globale"
+		},
 		is_timebased: false,
 		possible_moire: false,
 		has_framebuffer: false,

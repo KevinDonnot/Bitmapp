@@ -5,6 +5,10 @@
 			"EN": "Error diffusion (blocks)",
 			"FR": "Diffusion d’erreur (blocs)"
 		},
+		description: {
+			"EN": "Block-based error diffusion algorithm inspired by Samuel Hocevar's work",
+			"FR": "Algorithme de diffusion d’erreur par blocs, inspiré des travaux de Samuel Hocevar"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: true,

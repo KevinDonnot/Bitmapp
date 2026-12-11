@@ -5,6 +5,10 @@
 			"EN": "Hatching",
 			"FR": "Hachures"
 		},
+		description: {
+			"EN": "Hatching network inspired by intaglio engraving, mixing dotted, solid and crosshatched lines",
+			"FR": "Réseau de hachures inspiré de la gravure en taille-douce dont les lignes pointillées, pleines ou croisées se modulent"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

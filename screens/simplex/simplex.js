@@ -5,6 +5,10 @@
 			"EN": "Simplex",
 			"FR": "Simplex"
 		},
+		description: {
+			"EN": "Simplex noise with a random, uniform and continuous aspect",
+			"FR": "Bruit Simplex à l’aspect aléatoire, homogène et continu"
+		},
 		is_timebased: false,
 		possible_moire: false,
 		has_framebuffer: false,

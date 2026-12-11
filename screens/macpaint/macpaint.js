@@ -5,6 +5,10 @@
 			"EN": "MacPaint",
 			"FR": "MacPaint"
 		},
+		description: {
+			"EN": "Automatic implantation of the 36 original MacPaint patterns designed by Susan Kare",
+			"FR": "Implantation automatique des 36 motifs originaux de MacPaint dessinés par Susan Kare"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

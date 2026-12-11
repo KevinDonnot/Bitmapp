@@ -5,6 +5,10 @@
 			"EN": "Bayer",
 			"FR": "Bayer"
 		},
+		description: {
+			"EN": "Ordered pattern derived from a configurable Bayer matrix",
+			"FR": "Motif ordonné issu d’une matrice de Bayer modulable"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

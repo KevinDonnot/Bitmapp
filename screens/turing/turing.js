@@ -1,9 +1,67 @@
 (function() {
+	const magic_number = 0.325;
+	const max_texture_bytes = 1000 * 1000 * 1000;
+	// Largest attachment resized to framebuffer size is R32F (attachments_float): external_fb/screen/export.
+	const framebuffer_bytes_per_pixel = 4;
+
+	function floor_to_multiple_of_8(value) {
+		return value - (value % 8);
+	}
+
+	function fb_size_for_ruling(output_format, ruling) {
+		const format_w = parseFloat(output_format[0]);
+		const format_h = parseFloat(output_format[1]);
+		const fb_size_w = floor_to_multiple_of_8(ruling * magic_number * format_w);
+		const fb_size_h = floor_to_multiple_of_8(ruling * magic_number * format_h);
+		return [fb_size_w, fb_size_h];
+	}
+
+	function max_ruling_for_setting(setting, output_format, texture_size) {
+		const min = parseFloat(setting.min);
+		const max = parseFloat(setting.max);
+		const step = parseFloat(setting.step);
+		const format_w = parseFloat(output_format[0]);
+		const format_h = parseFloat(output_format[1]);
+		const limit = parseFloat(texture_size);
+
+		if (!limit || !format_w || !format_h || limit <= 0) {
+			return max;
+		}
+
+		const continuous_max = Math.min(
+			limit / (magic_number * format_w),
+			limit / (magic_number * format_h),
+		);
+
+		let value = Math.floor((continuous_max + 1e-6) / step) * step;
+		value = Math.min(value, max);
+		value = Math.max(value, min);
+
+		while (value > min) {
+			const fb_size = fb_size_for_ruling(output_format, value);
+			const fb_pixels = fb_size[0] * fb_size[1];
+			if (
+				fb_size[0] <= limit &&
+				fb_size[1] <= limit &&
+				fb_pixels * framebuffer_bytes_per_pixel <= max_texture_bytes
+			) {
+				break;
+			}
+			value -= step;
+		}
+
+		return value;
+	}
+
 	return {
 		slug: "turing",
 		name: {
 			"EN": "Turing",
 			"FR": "Turing"
+		},
+		description: {
+			"EN": "Iterative algorithm inspired by Alan Turing's work on morphogenesis",
+			"FR": "Algorithme itératif inspiré de travaux d’Alan Turing sur la morphogénèse"
 		},
 		is_timebased: true,
 		possible_moire: false,
@@ -78,26 +136,30 @@
 				let image_w = engine.settings.format[0];
 				let image_h = engine.settings.format[1];
 
-				engine.view_frames.read = twgl.createFramebufferInfo(engine.gl, engine.attachments_rgba, image_w, image_h);
-				engine.view_frames.write = twgl.createFramebufferInfo(engine.gl, engine.attachments_rgba, image_w, image_h);
+				engine.view_frames.read = twgl.createFramebufferInfo(engine.gl, engine.attachments_rg, image_w, image_h);
+				engine.view_frames.write = twgl.createFramebufferInfo(engine.gl, engine.attachments_rg, image_w, image_h);
 
 				callback();
 			});
 		},
-		custom_fb_size(settings, slider_input) {
-
-			const magic_number = 0.325;
-
-			let output_format_w = settings.output_format[0];
-			let output_format_h = settings.output_format[1];
-
-			let fb_size_w = slider_input * magic_number * output_format_w;
-			fb_size_w -= fb_size_w % 8;
-
-			let fb_size_h = slider_input * magic_number * output_format_h;
-			fb_size_h -= fb_size_h % 8;
-
-			return [fb_size_w, fb_size_h]
+		custom_fb_size(engine_settings, slider_input) {
+			const max = max_ruling_for_setting(this.settings[0], engine_settings.output_format, engine_settings.texture_size);
+			const input = Math.min(parseFloat(slider_input), max);
+			const fb_size = fb_size_for_ruling(engine_settings.output_format, input);
+			console.log("turing custom_fb_size", {
+				color_id: engine_settings.color_id,
+				texture_size: engine_settings.texture_size,
+				output_format: engine_settings.output_format,
+				slider_input: slider_input,
+				max_ruling: max,
+				input: input,
+				fb_size: fb_size,
+				fb_bytes: fb_size[0] * fb_size[1] * framebuffer_bytes_per_pixel,
+			});
+			return fb_size;
+		},
+		max_ruling(output_format, texture_size) {
+			return max_ruling_for_setting(this.settings[0], output_format, texture_size);
 		},
 		update(engine, callback) {
 			const frames = [engine.view_frames.read, engine.view_frames.write];

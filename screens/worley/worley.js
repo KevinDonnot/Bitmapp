@@ -5,6 +5,10 @@
 			"EN": "Worley",
 			"FR": "Worley"
 		},
+		description: {
+			"EN": "Worley cellular noise with values decreasing as distance to the nearest point increases",
+			"FR": "Bruit cellulaire de Worley dont la valeur décroît avec la distance au point le plus proche"
+		},
 		is_timebased: false,
 		possible_moire: false,
 		has_framebuffer: false,

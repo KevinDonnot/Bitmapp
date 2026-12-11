@@ -5,6 +5,10 @@
 			"EN": "Cells Perlin",
 			"FR": "Cellules Perlin"
 		},
+		description: {
+			"EN": "Modulation of the equipotential lines of Perlin noise",
+			"FR": "Modulation des lignes équipotentielles d’un bruit de Perlin"
+		},
 		is_timebased: false,
 		possible_moire: false,
 		has_framebuffer: false,

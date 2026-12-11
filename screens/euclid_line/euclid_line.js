@@ -5,6 +5,10 @@
 			"EN": "Euclid (line)",
 			"FR": "Euclide (ligne)"
 		},
+		description: {
+			"EN": "Parallel lines of variable width",
+			"FR": "Lignes parallèles de largeur variable"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

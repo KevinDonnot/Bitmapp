@@ -188,7 +188,7 @@
 							:label="screen_setting.label[language]"
 							:value="screen_setting.value"
 							:min_value="screen_setting.min"
-							:max_value="screen_setting.max"
+							:max_value="get_screen_setting_max(screen_setting)"
 							:step="screen_setting.step"
 							:unit="screen_setting.unit"
 							:key="update_key"
@@ -386,6 +386,7 @@ export default {
 					let screen_params_merged = this.merge_settings(screen_params,	settings_old);
 					this.screen = screen_params_merged;
 					settings.screen = screen_params_merged;
+					this.refresh_screen_setting_bounds();
 
 					this.update_key++;
 					this.$forceUpdate();
@@ -407,6 +408,14 @@ export default {
 			this.apply_imported_settings(data);
 		});
 
+		emitter.on("automate_apply_settings", () => {
+			const clamped = this.refresh_screen_setting_bounds();
+			this.update_key++;
+			if (clamped) {
+				emitter.emit("update_settings", "screen / ruling / ruling");
+			}
+		});
+
 		// CONVERTS THE SOURCE IMAGE TO ANOTHER COLOR MODE (USED BY SETTINGS IMPORT)
 		emitter.on("convert_color_mode", (target) => {
 			this.convert_image(target);
@@ -418,6 +427,7 @@ export default {
 			this.collapsed = !this.collapsed;
 			document.documentElement.classList.toggle("sidebar_right_collapsed", this.collapsed);
 			emitter.emit("sidebar_state", { side: "right", collapsed: this.collapsed });
+			emitter.emit("sidebar_hover", { side: "right", active: false });
 			this.$nextTick(() => {
 				emitter.emit("sidebar_toggled");
 			});
@@ -434,6 +444,33 @@ export default {
 			emitter.emit("sidebar_hover", { side: "right", active: active });
 		},
 
+		get_screen_setting_max: function(screen_setting) {
+			if (this.screen && this.screen.slug == "turing" && screen_setting.slug == "ruling" && typeof this.screen.max_ruling == "function") {
+				const engine = this.global_settings.engines && this.global_settings.engines[0];
+				const texture_size = engine && engine.limit ? engine.limit.texture_size : null;
+				if (!texture_size) {
+					return screen_setting.max;
+				}
+				const output_format = [parseFloat(this.global_settings.format_x), parseFloat(this.global_settings.format_y)];
+				const max = this.screen.max_ruling(output_format, texture_size);
+				return Math.min(parseFloat(screen_setting.max), parseFloat(max));
+			}
+			return screen_setting.max;
+		},
+
+		refresh_screen_setting_bounds: function() {
+			if (!this.screen || this.screen.slug != "turing") return false;
+			const ruling = (this.screen.settings || []).find((setting) => setting.slug == "ruling");
+			if (!ruling) return false;
+			const max = parseFloat(this.get_screen_setting_max(ruling));
+			const value = parseFloat(ruling.value);
+			if (value > max) {
+				ruling.value = max;
+				return true;
+			}
+			return false;
+		},
+
 		update_local_settings: function (trigger) {
 			// UPDATE GLOBAL VARIABLES FOR SCREEN AND LEVELS
 			settings.screen = this.screen;
@@ -444,6 +481,7 @@ export default {
 			if (trigger == "color_mode") {
 				this.color_mode = settings.global.color_mode;
 			}
+			this.refresh_screen_setting_bounds();
 			this._.parent.refs.views.update_panzoom();
 			// UPDATE PANZOOM
 			emitter.emit("update_settings", trigger);
@@ -561,6 +599,7 @@ export default {
 					setting.value = entry.value;
 				}
 			}
+			this.refresh_screen_setting_bounds();
 
 			const g = settings.global;
 			if (data.settings.dot_compensation !== undefined) {

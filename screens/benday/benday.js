@@ -5,6 +5,10 @@
 			"EN": "Ben Day",
 			"FR": "Ben Day"
 		},
+		description: {
+			"EN": "Circular dots in a hexagonal implantation, inspired by comics",
+			"FR": "Points circulaires suivant une implantation hexagonale inspirée des <em>comics</em>"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

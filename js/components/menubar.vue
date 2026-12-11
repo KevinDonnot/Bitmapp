@@ -20,14 +20,14 @@
 					</span>
 				</li>
 			</ul>
-			<a href="https://bitmapp.cc" target="_blank">{{ translations.ABOUT[language] }}</a>
+			<a href="https://bitmapp.cc" target="_blank" @mouseenter="clear_menu_selection">{{ translations.ABOUT[language] }}</a>
 		</div>
 
 		<div class="filename" v-if="skeleton == false">
 			{{ image.filename }}
 		</div>
 
-		<div class="external_links">
+		<div class="external_links" @mouseenter="clear_menu_selection">
 			<div class="language_switcher">
 				<span :class="[language == 'EN' ? 'active_language' : '']" @click="change_language($event, 'EN')">EN</span>
 				<span :class="[language == 'FR' ? 'active_language' : '']" @click="change_language($event, 'FR')">FR</span>
@@ -152,41 +152,7 @@ export default {
 		}
 
 		emitter.on("all_screens_loaded", () => {
-			
-			this.general_menu[1].children = []
-			let screen_menu_list = this.general_menu[1].children;
-		
-
-			for (let screen of settings.all_screens) {
-				let screen_item = {
-					name: screen[0].name,
-					menu_method: "load_screen",
-					menu_parameter: screen[0].slug,
-				};
-				screen_menu_list.push(screen_item);
-			}
-
-			screen_menu_list = screen_menu_list.sort(sort_alphabetical);
-
-			// SENDS THE SCREEN LIST TO THE NATIVE TAURI MENU
-			if (is_tauri) {
-				window.__TAURI__.core.invoke("set_screens", {
-					screens: screen_menu_list.map((item) => ({
-						name: item.name,
-						slug: item.menu_parameter,
-					})),
-				});
-			}
-
-			// SORTING FUNCTION
-			function sort_alphabetical(a, b) {
-			    if (a.menu_parameter === b.menu_parameter) {
-			        return 0;
-			    }
-			    else {
-			        return (a.menu_parameter < b.menu_parameter) ? -1 : 1;
-			    }
-			}
+			this.build_screen_menu();
 		});
 	},
 	computed: {
@@ -194,10 +160,50 @@ export default {
 	  window: () => window
 	},
 	methods: {
+		// BUILDS THE "SCREENS" MENU SORTED BY THE TRANSLATED SCREEN NAME (LOCALE-AWARE)
+		// AND SENDS THE ORDERED LIST TO THE NATIVE TAURI MENU.
+		build_screen_menu: function () {
+			if (!settings.all_screens || settings.all_screens.length == 0) return;
+
+			const locale = this.language.toLowerCase();
+			const items = settings.all_screens.map((screen) => ({
+				name: screen[0].name,
+				menu_method: "load_screen",
+				menu_parameter: screen[0].slug,
+			}));
+
+			items.sort((a, b) => {
+				const name_a = a.name[this.language] || a.name.EN || a.menu_parameter;
+				const name_b = b.name[this.language] || b.name.EN || b.menu_parameter;
+				return name_a.localeCompare(name_b, locale);
+			});
+
+			this.general_menu[1].children = items;
+
+			// SENDS THE ORDERED SCREEN LIST TO THE NATIVE TAURI MENU
+			if (is_tauri) {
+				window.__TAURI__.core.invoke("set_screens", {
+					screens: items.map((item) => ({
+						name: item.name,
+						slug: item.menu_parameter,
+					})),
+				});
+			}
+		},
+
 		show_dropdown: function (event, menu_element) {
 			this.dropdown_x = event.target.getBoundingClientRect().left - this.padding_left;
+			this.general_menu.forEach(function (item) {
+				item.selected = false;
+			});
 			menu_element.selected = true;
 			this.dropdown = menu_element.children;
+		},
+		clear_menu_selection: function () {
+			this.dropdown = false;
+			this.general_menu.forEach(function (item) {
+				item.selected = false;
+			});
 		},
 		hide_dropdown: function (event, source, menu_element) {
 			if (source == "dropdown") {
@@ -387,6 +393,7 @@ export default {
 			if (is_tauri) {
 				window.__TAURI__.core.invoke("set_language", { lang: new_language });
 			}
+			this.build_screen_menu();
 		},
 	},
 };

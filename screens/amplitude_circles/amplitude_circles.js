@@ -5,6 +5,10 @@
 			"EN": "Amplitude (circles)",
 			"FR": "Amplitude (cercles)"
 		},
+		description: {
+			"EN": "Variable-size circular dots arranged on a grid or randomly",
+			"FR": "Points circulaires de taille variable implantés sur une grille ou de façon aléatoire"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

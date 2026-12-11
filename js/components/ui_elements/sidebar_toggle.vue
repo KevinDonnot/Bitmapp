@@ -1,5 +1,9 @@
 <template>
-	<div class="sidebar_toggle" :class="[side, collapsed ? 'collapsed' : '', hovered ? 'hovered' : '']" @click="$emit('toggle')" @mouseenter="set_hover(true)" @mouseleave="set_hover(false)"></div>
+	<div class="sidebar_toggle" :class="[side, collapsed ? 'collapsed' : '', hovered ? 'hovered' : '']" @click="$emit('toggle')" @mouseenter="set_hover(true)" @mouseleave="set_hover(false)">
+		<svg class="sidebar_toggle_arrow" :class="{ flipped: arrow_flipped }" viewBox="0 0 590.7 551.6" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+			<path d="M314.9,0l-51.5,51.5l187.8,187.9H0v72.8h451.2L263.4,500.1l51.5,51.5l275.8-275.8L314.9,0z" fill="currentColor"/>
+		</svg>
+	</div>
 </template>
 
 <script>
@@ -9,6 +13,11 @@ export default {
 		return {
 			hovered: false,
 		};
+	},
+	computed: {
+		arrow_flipped() {
+			return (this.side === "left" && !this.collapsed) || (this.side === "right" && this.collapsed);
+		},
 	},
 	mounted: function () {
 		emitter.on("sidebar_hover", (data) => {
@@ -30,12 +39,9 @@ export default {
 .sidebar_toggle {
 	--circle_diameter: 30px;
 	position: fixed;
-	top: 50%;
-	transform: translateY(-50%);
+	top: var(--menu_bar_height);
 	width: calc(var(--circle_diameter) / 2);
 	height: calc(var(--circle_diameter));
-	background-color: var(--dark_grey);
-	border: 1px solid var(--light_light_grey);
 	color: var(--light_light_grey);
 	display: flex;
 	align-items: center;
@@ -46,37 +52,39 @@ export default {
 	transition: var(--gui_transition), left var(--sidebar_transition), right var(--sidebar_transition);
 	font-size: var(--small_text_size);
 	line-height: 1;
-	background-size: 55%;
-	background-repeat: no-repeat;
+	mix-blend-mode: difference;
 }
 
 .sidebar_toggle.left {
-	left: var(--sidebar_left_offset);
-	border-radius: 0 var(--circle_diameter) var(--circle_diameter) 0;
-	background-image:url('images/arrow_left.svg');
-	border-left:none;
-	background-position: 50% 50%;
-}
-.sidebar_toggle.left.collapsed {
-	background-image:url('images/arrow_right.svg');
-	background-position: 10% 50%;
+	left: calc(var(--sidebar_left_offset) + 10px);
+
 }
 
 .sidebar_toggle.right {
-	right: var(--sidebar_right_offset);
-	border-radius: var(--circle_diameter) 0 0 var(--circle_diameter);
-	background-image:url('images/arrow_right.svg');
-	border-right:none;
-	background-position: 50% 50%;
+	right: calc(var(--sidebar_right_offset) + 10px);
 }
 
-.sidebar_toggle.right.collapsed {
-	background-image:url('images/arrow_left.svg');
-	background-position: 90% 50%;
-}
-
-.sidebar_toggle:hover,
 .sidebar_toggle.hovered {
-	background-color: var(--dark_dark_grey);
+	color: var(--light_green);
+	mix-blend-mode: normal;
+}
+
+.sidebar_toggle.hovered .sidebar_toggle_arrow path {
+	filter: none;
+}
+
+.sidebar_toggle_arrow {
+	width: 100%;
+	height: 100%;
+	display: block;
+	pointer-events: none;
+}
+
+.sidebar_toggle_arrow.flipped {
+	transform: scaleX(-1);
+}
+
+.sidebar_toggle_arrow path {
+	filter: invert(1);
 }
 </style>

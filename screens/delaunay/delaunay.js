@@ -5,6 +5,10 @@
 			"EN": "Delaunay",
 			"FR": "Delaunay"
 		},
+		description: {
+			"EN": "Geometric shapes derived from Voronoi cells and Delaunay triangles on a random point distribution",
+			"FR": "Formes géométriques issues de cellules de Voronoï et de triangles de Delaunay sur une implantation aléatoire"
+		},
 		is_timebased: false,
 		possible_moire: false,
 		has_framebuffer: false,

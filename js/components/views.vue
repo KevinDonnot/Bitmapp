@@ -110,6 +110,9 @@ export default {
 			if (trigger.indexOf("format") != -1) {
 				for (let engine of settings.global.engines) {
 					engine.settings.format = [settings.global.format_x, settings.global.format_y]
+					if (engine.screen && engine.screen.has_framebuffer) {
+						engine.settings.output_format = [settings.global.format_x, settings.global.format_y];
+					}
 				}
 			}
 

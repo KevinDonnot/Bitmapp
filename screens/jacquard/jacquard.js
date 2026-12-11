@@ -5,6 +5,10 @@
 			"EN": "Jacquard",
 			"FR": "Jacquard"
 		},
+		description: {
+			"EN": "Pattern permutation inspired by Jacquard weaving",
+			"FR": "Permutation de motifs inspirés d’armures de tissage Jacquard"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

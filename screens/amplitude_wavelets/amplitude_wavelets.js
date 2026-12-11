@@ -5,6 +5,10 @@
 			"EN": "Amplitude (wavelets)",
 			"FR": "Amplitude (vaguelettes)"
 		},
+		description: {
+			"EN": "Semicircular dots arranged on a staggered grid",
+			"FR": "Points demi-circulaires sur réseau en quinconce"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

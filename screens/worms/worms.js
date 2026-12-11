@@ -5,6 +5,10 @@
 			"EN": "Worms",
 			"FR": "Asticots"
 		},
+		description: {
+			"EN": "Stochastic pattern of worm-shaped clusters",
+			"FR": "Motif stochastique à agrégats en forme d’asticots"
+		},
 		is_timebased: false,
 		possible_moire: false,
 		has_framebuffer: false,

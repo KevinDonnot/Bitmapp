@@ -5,6 +5,10 @@
 			"EN": "White noise",
 			"FR": "Bruit blanc"
 		},
+		description: {
+			"EN": "Digital noise with a strictly stochastic distribution, without spatial homogenization",
+			"FR": "Bruit numérique à la répartition strictement stochastique, sans homogénéisation"
+		},
 		is_timebased: false,
 		possible_moire: false,
 		has_framebuffer: false,

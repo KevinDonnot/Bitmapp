@@ -37,6 +37,7 @@ export default {
 	text-transform: uppercase;
 	font-size: var(--small_text_size);
 	line-height: var(--small_text_lh);
+	font-weight: bold;
 }
 
 

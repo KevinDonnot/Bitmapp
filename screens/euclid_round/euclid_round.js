@@ -5,6 +5,10 @@
 			"EN": "Euclid (round)",
 			"FR": "Euclide (ronde)"
 		},
+		description: {
+			"EN": "Conventional halftone screening, known as Euclidean, echoing the behavior of photomechanical contact screens",
+			"FR": "Trame de similigravure conventionnelle, dit euclidienne, reproduisant le comportement d’un écran contact photomécanique"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

@@ -5,6 +5,10 @@
 			"EN": "Gabor",
 			"FR": "Gabor"
 		},
+		description: {
+			"EN": "Gabor noise modulating random sinusoidal waves",
+			"FR": "Bruit de Gabor modulant un ensemble d’ondes sinusoïdales"
+		},
 		is_timebased: false,
 		possible_moire: false,
 		has_framebuffer: false,

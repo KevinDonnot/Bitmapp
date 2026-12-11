@@ -13,6 +13,9 @@
 						v-for="screen in all_screens[index]"
 						:key="screen.slug"
 						@click="load_screen(screen.slug)"
+						@mouseenter="show_tooltip($event, screen)"
+						@mousemove="move_tooltip($event)"
+						@mouseleave="hide_tooltip"
 					>
 						<div class="screen_picker_title">{{ screen.name[language] }}</div>
 						<img class="screen_picker_image" :src="'./screens/' + screen.slug + '/images/' + thumbnail_ball_source">
@@ -112,6 +115,19 @@ export default {
 		});
 
 		this.load_all_screens();
+
+		// TOOLTIP ELEMENT IS APPENDED TO document.body SO IT IS NOT CLIPPED BY .sidebar_left OVERFLOW
+		this.tooltip_el = document.createElement("div");
+		this.tooltip_el.className = "screen_tooltip";
+		this.tooltip_el.style.display = "none";
+		this.tooltip_screen = null;
+		document.body.appendChild(this.tooltip_el);
+	},
+
+	beforeDestroy: function() {
+		if (this.tooltip_el && this.tooltip_el.parentNode) {
+			this.tooltip_el.parentNode.removeChild(this.tooltip_el);
+		}
 	},
 
 	methods: {
@@ -119,10 +135,47 @@ export default {
 			emitter.emit("load_screen", {slug:screen_slug, view_init:false});
 		},
 
+		show_tooltip: function(event, screen) {
+			if (!screen.description || !screen.description[this.language]) {
+				this.hide_tooltip();
+				return;
+			}
+			this.tooltip_screen = screen;
+			this.tooltip_el.innerHTML = screen.description[this.language];
+			this.tooltip_el.style.display = "block";
+			this.move_tooltip(event);
+		},
+
+		move_tooltip: function(event) {
+			if (!this.tooltip_screen || this.tooltip_el.style.display === "none") return;
+			const el = this.tooltip_el;
+			const offset_x = 14;
+			const offset_y = 24;
+			const margin = 8;
+			let x = event.clientX + offset_x;
+			let y = event.clientY + offset_y;
+			if (x + el.offsetWidth > window.innerWidth - margin) {
+				x = event.clientX - el.offsetWidth - offset_x;
+			}
+			if (y + el.offsetHeight > window.innerHeight - margin) {
+				y = event.clientY - el.offsetHeight - offset_y;
+			}
+			el.style.left = Math.max(margin, x) + "px";
+			el.style.top = Math.max(margin, y) + "px";
+		},
+
+		hide_tooltip: function() {
+			this.tooltip_screen = null;
+			if (this.tooltip_el) {
+				this.tooltip_el.style.display = "none";
+			}
+		},
+
 		toggle_sidebar: function() {
 			this.collapsed = !this.collapsed;
 			document.documentElement.classList.toggle("sidebar_left_collapsed", this.collapsed);
 			emitter.emit("sidebar_state", { side: "left", collapsed: this.collapsed });
+			emitter.emit("sidebar_hover", { side: "left", active: false });
 			this.$nextTick(() => {
 				emitter.emit("sidebar_toggled");
 			});
@@ -346,4 +399,19 @@ export default {
 	background-color: var(--dark_grey) !important;
 }
 
+</style>
+
+<style>
+.screen_tooltip {
+	position: fixed;
+	z-index: 9999;
+	max-width: 240px;
+	padding: 8px 10px;
+	background-color: var(--dark_grey);
+	color: var(--light_light_grey);
+	font-size: var(--small_text_size);
+	line-height: var(--small_text_lh);
+	pointer-events: none;
+	box-shadow: 1px 1px 5px 1px black;
+}
 </style>

@@ -5,6 +5,10 @@
 			"EN": "Truchet",
 			"FR": "Truchet"
 		},
+		description: {
+			"EN": "Combinatorial pattern inspired by Sébastien Truchet's <em>A Study on Combinations</em> (1704)",
+			"FR": "Motif combinatoire inspiré du <em>Mémoire sur les combinaisons</em> de Sébastien Truchet (1704)"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

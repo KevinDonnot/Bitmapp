@@ -5,6 +5,10 @@
 			"EN": "Turbot",
 			"FR": "Turbot"
 		},
+		description: {
+			"EN": "Stochastic pattern using circular dots distributed according to blue noise",
+			"FR": "Motif stochastique à points circulaires répartis suivant un bruit bleu"
+		},
 		is_timebased: false,
 		possible_moire: false,
 		has_framebuffer: false,

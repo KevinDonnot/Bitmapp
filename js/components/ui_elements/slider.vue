@@ -31,10 +31,6 @@ export default {
 		}
 	},
 	mounted: function() {
-		let min = parseFloat(this.min_value);
-		let max = parseFloat(this.max_value);
-		let step = parseFloat(this.step);
-
 		let $range_control = $('#' + this.id).children(".range_track").children(".range_control");
 		let $range_track = $('#' + this.id).children(".range_track");
 
@@ -61,6 +57,9 @@ export default {
 				let control_rect = event.target.getBoundingClientRect();
 				let x_pos = control_rect.left - track_rect.left;
 				let max_x = track_rect.width - control_rect.width;
+				let min = parseFloat(current.min_value);
+				let max = parseFloat(current.max_value);
+				let step = parseFloat(current.step);
 				let final_value = Math.round(normalize(x_pos, 0, max_x, min, max));
 
 				if (step != 1) {
@@ -81,7 +80,31 @@ export default {
 			emitter.off("window_resized", this.window_resized_handler);
 		}
 	},
+	watch: {
+		value: function(new_value) {
+			this.slider_value = this.clamp_value(new_value);
+			this.update_range_x_pos();
+		},
+		min_value: function() {
+			this.slider_value = this.clamp_value(this.slider_value);
+			this.update_range_x_pos();
+		},
+		max_value: function() {
+			this.slider_value = this.clamp_value(this.slider_value);
+			this.update_range_x_pos();
+		},
+		step: function() {
+			this.update_range_x_pos();
+		},
+	},
 	methods: {
+		clamp_value: function(value) {
+			let min = parseFloat(this.min_value);
+			let max = parseFloat(this.max_value);
+			value = parseFloat(value);
+			if (isNaN(value)) value = min;
+			return Math.min(Math.max(value, min), max);
+		},
 		update_range_x_pos: function() {
 			let min = parseFloat(this.min_value);
 			let max = parseFloat(this.max_value);

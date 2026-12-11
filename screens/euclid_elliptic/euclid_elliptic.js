@@ -5,6 +5,10 @@
 			"EN": "Euclid (elliptic)",
 			"FR": "Euclide (elliptique)"
 		},
+		description: {
+			"EN": "Euclidean screening with configurable elliptical dots",
+			"FR": "Trame euclidienne à point elliptique paramétrable"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

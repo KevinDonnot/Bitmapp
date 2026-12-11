@@ -5,6 +5,10 @@
 			"EN": "Cells Simplex",
 			"FR": "Cellules Simplex"
 		},
+		description: {
+			"EN": "Modulation of the equipotential lines of Simplex noise",
+			"FR": "Modulation des lignes équipotentielles d’un bruit Simplex"
+		},
 		is_timebased: false,
 		possible_moire: false,
 		has_framebuffer: false,

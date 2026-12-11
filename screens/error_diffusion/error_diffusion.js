@@ -5,6 +5,10 @@
 			"EN": "Error diffusion",
 			"FR": "Diffusion d’erreur"
 		},
+		description: {
+			"EN": "Error diffusion algorithms featuring 12 historical diffusion models",
+			"FR": "Algorithmes de diffusion d’erreur comportant 12 modèles de diffusion historiques"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: true,

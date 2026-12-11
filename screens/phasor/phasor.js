@@ -5,6 +5,10 @@
 			"EN": "Phasor",
 			"FR": "Phasor"
 		},
+		description: {
+			"EN": "Phase modulation of random waves, inspired by the work of the MFX team (Inria)",
+			"FR": "Modulation de la phase d’un ensemble d’ondes aléatoires, inspiré des travaux de l’équipe MFX (Inria)"
+		},
 		is_timebased: false,
 		possible_moire: false,
 		has_framebuffer: false,

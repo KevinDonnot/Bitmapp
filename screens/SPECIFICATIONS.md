@@ -43,24 +43,26 @@ The **order below is the canonical order** of keys in the file. A "conditional" 
 | | **Identity** | | | |
 | 1 | `slug` | string | required | Identifier; = folder = file name. |
 | 2 | `name` | `{EN,FR}` | required, non-empty | Displayed name (screen picker bar, settings title, export file name). |
+| 3 | `description` | `{EN,FR}` | optional | Short description (HTML allowed, e.g. `<em>`) shown as a tooltip when hovering the screen in the picker bar. |
 | | **Flags** | | | |
-| 3 | `is_timebased` | boolean | required | `true` if the rendering evolves after the first computation (iterations, progressive worker). Informative. |
-| 4 | `possible_moire` | boolean | required | `true` → the export panel shows the moiré warning. |
+| 4 | `is_timebased` | boolean | required | `true` if the rendering evolves after the first computation (iterations, progressive worker). Informative. |
+| 5 | `possible_moire` | boolean | required | `true` → the export panel shows the moiré warning. |
 | | **Pipeline** | | | |
-| 5 | `has_framebuffer` | boolean | required | Rendering into an intermediate framebuffer with its own size. |
-| 6 | `framebuffer_upscale` | `"nearest"` \| `"bicubic"` | required **if** `has_framebuffer` | Upscaling filter from the framebuffer to the screen. |
-| 7 | `has_custom_pipeline` | boolean | required | The engine delegates the sequencing of passes to `update`. |
+| 6 | `has_framebuffer` | boolean | required | Rendering into an intermediate framebuffer with its own size. |
+| 7 | `framebuffer_upscale` | `"nearest"` \| `"bicubic"` | required **if** `has_framebuffer` | Upscaling filter from the framebuffer to the screen. |
+| 8 | `has_custom_pipeline` | boolean | required | The engine delegates the sequencing of passes to `update`. |
 | | **Resources** | | | |
-| 8 | `shader` | string \| `null` | required | Path of the main shader; `null` if the screen loads its shaders in `start` without a single main shader. |
-| 9 | `worker` | string | conditional | Path of the worker, if the screen uses one. |
-| 10 | `maps` | array | conditional | Textures to load. |
-| 11 | `linearisation` | array | recommended | Calibration curve of the screen. Absent = identity. |
+| 9 | `shader` | string \| `null` | required | Path of the main shader; `null` if the screen loads its shaders in `start` without a single main shader. |
+| 10 | `worker` | string | conditional | Path of the worker, if the screen uses one. |
+| 11 | `maps` | array | conditional | Textures to load. |
+| 12 | `linearisation` | array | recommended | Calibration curve of the screen. Absent = identity. |
 | | **Settings** | | | |
-| 12 | `settings` | array | required | Settings exposed in the toolbar. |
+| 13 | `settings` | array | required | Settings exposed in the toolbar. |
 | | **Hooks** | | | |
-| 13 | `start(engine, callback)` | function | conditional | Custom shader loading / initialisation. |
-| 14 | `custom_fb_size(settings, slider_input)` | function | required **if** `has_framebuffer` | Framebuffer size. |
-| 15 | `update(…)` | function | required **if** `has_framebuffer` or `has_custom_pipeline` | Computes one image (signature depends on the pipeline). |
+| 14 | `start(engine, callback)` | function | conditional | Custom shader loading / initialisation. |
+| 15 | `custom_fb_size(settings, slider_input)` | function | required **if** `has_framebuffer` | Framebuffer size. |
+| 16 | `update(…)` | function | required **if** `has_framebuffer` or `has_custom_pipeline` | Computes one image (signature depends on the pipeline). |
+| 17 | `max_ruling(output_format, texture_size)` | function | optional | Maximum allowed value for a GPU-limited slider (used by the toolbar to bound `ruling`). `custom_fb_size` remains the source of the framebuffer size. |
 
 
 ## Resources
@@ -165,7 +167,7 @@ The array order is the display order **and** some accesses are made by index. Re
 | `truchet` | standard | yes | ruling | 8 | – | yes |
 | `turbot` | standard | no | ruling | – | – | yes |
 | `turing` | framebuffer | no | ruling | – | iterations, continuity | yes |
-| `voronoi` | framebuffer | no | dot_amount | – | size_modulation, size_adjust | yes |
+| `voronoi` | custom | no | dot_amount | – | size_modulation, size_adjust | yes |
 | `white_noise` | standard | no | ruling | – | – | yes |
 | `worley` | standard | no | ruling | – | – | yes |
 | `worms` | standard | no | ruling | – | – | yes |

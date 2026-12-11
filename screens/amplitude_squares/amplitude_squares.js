@@ -5,6 +5,10 @@
 			"EN": "Amplitude (squares)",
 			"FR": "Amplitude (carrés)"
 		},
+		description: {
+			"EN": "Variable-size squares arranged on a grid or randomly",
+			"FR": "Carrés de taille variable implantés sur une grille ou de façon aléatoire"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

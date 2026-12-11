@@ -5,6 +5,10 @@
 			"EN": "Amplitude (Martens)",
 			"FR": "Amplitude (Martens)"
 		},
+		description: {
+			"EN": "Amplitude modulation of rectangles in echo to designer Karel Martens",
+			"FR": "Modulation de l’amplitude de rectangles en hommage au designer Karel Martens"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

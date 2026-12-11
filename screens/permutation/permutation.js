@@ -5,6 +5,10 @@
 			"EN": "Permutation",
 			"FR": "Permutation"
 		},
+		description: {
+			"EN": "Tiling with a custom set of patterns (2 to 100 images) indexed by source image grayscales",
+			"FR": "Pavage d’un ensemble de motifs personnalisable (2 à 100 images) indexés par le gris de l’image source"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,

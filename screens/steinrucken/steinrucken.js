@@ -5,6 +5,10 @@
 			"EN": "Steinrucken",
 			"FR": "Steinrucken"
 		},
+		description: {
+			"EN": "Wavelet noise derived from Simplex noise",
+			"FR": "Bruit <em>wavelet</em> dérivé d’un bruit Simplex"
+		},
 		is_timebased: false,
 		possible_moire: false,
 		has_framebuffer: false,

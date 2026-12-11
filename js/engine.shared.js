@@ -104,6 +104,16 @@ export default class Engine {
 			},
 		];
 
+		this.attachments_rg = [
+			{
+				internalFormat: gl.RG16F,
+				format: gl.RG,
+				type: gl.HALF_FLOAT,
+				minMag: gl.NEAREST,
+				wrap: gl.CLAMP_TO_EDGE,
+			},
+		];
+
 		this.view_frames = {
 
 			external_fb: twgl.createFramebufferInfo(gl, this.attachments_float_nearest, this.canvas.width, this.canvas.height),
@@ -142,6 +152,7 @@ export default class Engine {
 			 texture_size: gl.getParameter(gl.MAX_TEXTURE_SIZE),
 			//texture_size: 8192,
 		};
+		this.settings.texture_size = this.limit.texture_size;
 
 		this.tick = 0;
 
@@ -533,8 +544,8 @@ export default class Engine {
 			twgl.resizeFramebufferInfo(gl, frames.framebuffer_upscale_view, this.attachments_float, canvas_w, canvas_h);
 
 			if (frames.read && frames.write) {
-				twgl.resizeFramebufferInfo(gl, frames.read, this.attachments_rgba, format_w, format_h);
-				twgl.resizeFramebufferInfo(gl, frames.write, this.attachments_rgba, format_w, format_h);
+				twgl.resizeFramebufferInfo(gl, frames.read, this.attachments_rg, format_w, format_h);
+				twgl.resizeFramebufferInfo(gl, frames.write, this.attachments_rg, format_w, format_h);
 			}
 		} else {
 			twgl.resizeFramebufferInfo(gl, frames.external_fb, this.attachments_float, canvas_w, canvas_h);
@@ -551,6 +562,10 @@ export default class Engine {
 
 	set_screen(screen, format_w, format_h, callback) {
 		this.loaded = false;
+		// LET THE PREVIOUS SCREEN FREE ITS OWN GPU RESOURCES (OPTIONAL HOOK)
+		if (this.screen != undefined && this.screen !== screen && typeof this.screen.dispose === "function") {
+			this.screen.dispose(this);
+		}
 		this.screen = screen;
 		this.state.screen = false;
 
@@ -645,7 +660,6 @@ export default class Engine {
 
 		this.state.lut = false;
 		this.state.screen = false;
-		this.tick = 0;
 	}
 
 	load_custom_maps(callback) {
@@ -733,6 +747,11 @@ export default class Engine {
 		const gl = this.gl;
 		if (this.worker != undefined) {
 			this.worker.terminate();
+		}
+
+		// LET THE CURRENT SCREEN FREE ITS OWN GPU RESOURCES (OPTIONAL HOOK)
+		if (this.screen != undefined && typeof this.screen.dispose === "function") {
+			this.screen.dispose(this);
 		}
 
 		for (const material of Object.values(this.material)) {

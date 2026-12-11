@@ -5,6 +5,10 @@
 			"EN": "Hybrid",
 			"FR": "Hybride"
 		},
+		description: {
+			"EN": "Hybrid method combining a Euclidean pattern in midtones with variable-size, variable-position dots in highlights and shadows",
+			"FR": "Méthode hybride combinant un motif euclidien dans les tons moyens, et des points de taille et de position variables dans les tons clairs et foncés"
+		},
 		is_timebased: false,
 		possible_moire: true,
 		has_framebuffer: false,
